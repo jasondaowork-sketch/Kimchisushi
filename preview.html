@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview - Mobile & Desktop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1e1e1e;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 10px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            height: calc(100vh - 70px);
+        }
+
+        .preview {
+            flex: 1;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .preview-header {
+            background: #2d2d2d;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .device-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .device-size {
+            font-size: 12px;
+            color: #888;
+        }
+
+        iframe {
+            width: 100%;
+            height: calc(100% - 50px);
+            border: none;
+            background: white;
+        }
+
+        .mobile-preview {
+            max-width: 430px;
+        }
+
+        .mobile-preview iframe {
+            transform-origin: top left;
+        }
+
+        .controls {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 12px;
+        }
+
+        select, button {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #2d2d2d;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        select:hover, button:hover {
+            background: #3d3d3d;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <label>
+            Page:
+            <select id="pageSelect">
+                <option value="index.html">Biography</option>
+                <option value="discography.html" selected>Discography</option>
+                <option value="pricing.html">Pricing</option>
+            </select>
+        </label>
+        <label>
+            Mobile Device:
+            <select id="deviceSelect">
+                <option value="390">iPhone 13 (390x844)</option>
+                <option value="428">iPhone 13 Pro Max (428x926)</option>
+                <option value="375">iPhone 12 mini (375x812)</option>
+                <option value="360">Samsung Galaxy (360x800)</option>
+            </select>
+        </label>
+        <button onclick="location.reload()">🔄 Reload</button>
+    </div>
+
+    <div class="container">
+        <!-- Desktop Preview -->
+        <div class="preview desktop-preview">
+            <div class="preview-header">
+                <span class="device-name">💻 Desktop</span>
+                <span class="device-size">1920 x 1080</span>
+            </div>
+            <iframe id="desktopFrame" src="discography.html"></iframe>
+        </div>
+
+        <!-- Mobile Preview -->
+        <div class="preview mobile-preview">
+            <div class="preview-header">
+                <span class="device-name">📱 iPhone 13</span>
+                <span class="device-size" id="mobileSize">390 x 844</span>
+            </div>
+            <iframe id="mobileFrame" src="discography.html"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const pageSelect = document.getElementById('pageSelect');
+        const deviceSelect = document.getElementById('deviceSelect');
+        const desktopFrame = document.getElementById('desktopFrame');
+        const mobileFrame = document.getElementById('mobileFrame');
+        const mobilePreview = document.querySelector('.mobile-preview');
+        const mobileSize = document.getElementById('mobileSize');
+
+        pageSelect.addEventListener('change', (e) => {
+            const page = e.target.value;
+            desktopFrame.src = page;
+            mobileFrame.src = page;
+        });
+
+        deviceSelect.addEventListener('change', (e) => {
+            const width = e.target.value;
+            const heights = {
+                '390': '844',
+                '428': '926',
+                '375': '812',
+                '360': '800'
+            };
+            const height = heights[width];
+
+            mobilePreview.style.maxWidth = width + 'px';
+            mobileSize.textContent = `${width} x ${height}`;
+        });
+    </script>
+</body>
+</html>
